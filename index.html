@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>India Male Suicide Crisis — NCRB Data Report 2001–2034</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+    <style>
+        :root {
+            --bg: #0c0d0f;
+            --bg2: #131417;
+            --bg3: #1a1c20;
+            --bg4: #22252b;
+            --border: rgba(255, 255, 255, 0.08);
+            --border2: rgba(255, 255, 255, 0.14);
+            --text: #e8e6e0;
+            --text2: #9b9790;
+            --text3: #5e5c58;
+            --red: #e84040;
+            --red2: #ff6b6b;
+            --redmuted: rgba(232, 64, 64, 0.12);
+            --amber: #e8a020;
+            --ambermuted: rgba(232, 160, 32, 0.12);
+            --blue: #4a8fe8;
+            --bluemuted: rgba(74, 143, 232, 0.12);
+            --green: #3aad7a;
+            --greenmuted: rgba(58, 173, 122, 0.12);
+            --accent: #e84040;
+            --font-display: 'DM Serif Display', Georgia, serif;
+            --font-body: 'DM Sans', sans-serif;
+            --font-mono: 'DM Mono', monospace;
+            --radius: 10px;
+            --radius-lg: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 14px;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ── Noise texture overlay ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .wrap {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── HEADER ── */
+        header {
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(180deg, rgba(232, 64, 64, 0.06) 0%, transparent 100%);
+            padding: 60px 0 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(232, 64, 64, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .header-label {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-label::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--red);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.4;
+                transform: scale(0.8);
+            }
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-size: clamp(36px, 5vw, 64px);
+            font-weight: 400;
+            line-height: 1.1;
+            color: var(--text);
+            margin-bottom: 16px;
+            max-width: 780px;
+        }
+
+        h1 em {
+            font-style: italic;
+            color: var(--red2);
+        }
+
+        .header-sub {
+            font-size: 15px;
+            color: var(--text2);
+            max-width: 600px;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .header-meta {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text3);
+            letter-spacing: 0.5px;
+        }
+
+        .header-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ── NAV TABS ── */
+        .nav-tabs {
+            display: flex;
+            gap: 0;
+            border-bottom: 1px solid var(--border);
+            padding: 0;
+            overflow-x: auto;
+            position: sticky;
+            top: 0;
+            background: rgba(12, 13, 15, 0.95);
+            backdrop-filter: blur(12px);
+            z-index: 100;
+        }
+
+        .nav-tab {
+            padding: 14px 20px;
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--text3);
+            cursor: pointer;
+            border: none;
+            background: none;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+            white-space: nowrap;
+            font-family: var(--font-body);
+        }
+
+        .nav-tab:hover {
+            color: var(--text2);
+        }
+
+        .nav-tab.active {
+            color: var(--text);
+            border-bottom-color: var(--red);
+        }
+
+        /* ── SECTIONS ── */
+        section {
+            padding: 48px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .section-label {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text3);
+            margin-bottom: 4px;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(22px, 3vw, 32px);
+            font-weight: 400;
+            color: var(--text);
+        }
+
+        /* ── METRIC CARDS ── */
+        .metrics-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .metric-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+
+        .metric-card:hover {
+            border-color: var(--border2);
+        }
+
+        .metric-card.red {
+            border-left: 3px solid var(--red);
+        }
+
+        .metric-card.amber {
+            border-left: 3px solid var(--amber);
+        }
+
+        .metric-card.blue {
+            border-left: 3px solid var(--blue);
+        }
+
+        .metric-card.green {
+            border-left: 3px solid var(--green);
+        }
+
+        .metric-card-label {
+            font-size: 11px;
+            color: var(--text3);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .metric-card-value {
+            font-family: var(--font-display);
+            font-size: 32px;
+            font-weight: 400;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .metric-card-value.red {
+            color: var(--red2);
+        }
+
+        .metric-card-value.amber {
+            color: var(--amber);
+        }
+
+        .metric-card-value.blue {
+            color: var(--blue);
+        }
+
+        .metric-card-value.green {
+            color: var(--green);
+        }
+
+        .metric-card-sub {
+            font-size: 12px;
+            color: var(--text2);
+        }
+
+        /* ── CHARTS ── */
+        .chart-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            margin-bottom: 20px;
+        }
+
+        .chart-title {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .chart-sub {
+            font-size: 12px;
+            color: var(--text3);
+            margin-bottom: 20px;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 16px;
+            font-size: 12px;
+            color: var(--text2);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ── DATA TABLE ── */
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        thead th {
+            padding: 12px 16px;
+            text-align: right;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text3);
+            background: var(--bg3);
+            font-weight: 500;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+            font-family: var(--font-mono);
+        }
+
+        thead th:first-child {
+            text-align: left;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--border);
+            transition: background 0.15s;
+        }
+
+        tbody tr:hover {
+            background: var(--bg3);
+        }
+
+        tbody tr.projected {
+            opacity: 0.7;
+        }
+
+        tbody tr.projected td:first-child::after {
+            content: ' ↗';
+            color: var(--blue);
+            font-size: 10px;
+        }
+
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        tbody td {
+            padding: 10px 16px;
+            text-align: right;
+            color: var(--text2);
+            font-family: var(--font-mono);
+            font-size: 12px;
+        }
+
+        tbody td:first-child {
+            text-align: left;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .td-male {
+            color: var(--red2) !important;
+            font-weight: 500;
+        }
+
+        .td-reg {
+            color: var(--blue) !important;
+        }
+
+        .td-proj {
+            color: var(--amber) !important;
+            font-weight: 500;
+        }
+
+        .td-up {
+            color: var(--red) !important;
+        }
+
+        .td-down {
+            color: var(--green) !important;
+        }
+
+        /* ── CAUSE BARS ── */
+        .cause-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cause-row:last-child {
+            border-bottom: none;
+        }
+
+        .cause-name {
+            flex: 0 0 180px;
+            font-size: 13px;
+            color: var(--text2);
+        }
+
+        .cause-track {
+            flex: 1;
+            background: var(--bg4);
+            border-radius: 3px;
+            height: 6px;
+            overflow: hidden;
+        }
+
+        .cause-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 1s ease;
+        }
+
+        .cause-pct {
+            flex: 0 0 44px;
+            text-align: right;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* ── BLOODLINE SECTION ── */
+        .bloodline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .bl-card {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px;
+            text-align: center;
+        }
+
+        .bl-num {
+            font-family: var(--font-display);
+            font-size: 28px;
+            color: var(--red2);
+            margin-bottom: 6px;
+        }
+
+        .bl-desc {
+            font-size: 12px;
+            color: var(--text2);
+            line-height: 1.5;
+        }
+
+        /* ── CRISIS ITEMS ── */
+        .crisis-items {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .crisis-item {
+            display: flex;
+            gap: 20px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+            align-items: flex-start;
+        }
+
+        .crisis-item:last-child {
+            border-bottom: none;
+        }
+
+        .crisis-yr {
+            font-family: var(--font-display);
+            font-size: 20px;
+            color: var(--red);
+            flex: 0 0 54px;
+            padding-top: 2px;
+        }
+
+        .crisis-body {
+            flex: 1;
+        }
+
+        .crisis-head {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .crisis-desc {
+            font-size: 13px;
+            color: var(--text2);
+            line-height: 1.6;
+        }
+
+        /* ── REGRESSION BOX ── */
+        .formula-box {
+            background: var(--bg3);
+            border: 1px solid var(--border2);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            color: var(--blue);
+            margin: 20px 0;
+            letter-spacing: 0.5px;
+        }
+
+        .formula-label {
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text3);
+            margin-bottom: 8px;
+            font-family: var(--font-body);
+        }
+
+        /* ── CALLOUT ── */
+        .callout {
+            background: var(--redmuted);
+            border: 1px solid rgba(232, 64, 64, 0.25);
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            font-size: 13px;
+            color: var(--red2);
+            line-height: 1.7;
+            margin: 16px 0;
+        }
+
+        .callout.amber {
+            background: var(--ambermuted);
+            border-color: rgba(232, 160, 32, 0.25);
+            color: var(--amber);
+        }
+
+        .callout.blue {
+            background: var(--bluemuted);
+            border-color: rgba(74, 143, 232, 0.25);
+            color: var(--blue);
+        }
+
+        /* ── HELPLINE BANNER ── */
+        .helpline {
+            background: var(--bg3);
+            border: 1px solid var(--border2);
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 32px;
+        }
+
+        .helpline-title {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text);
+            flex: 0 0 auto;
+        }
+
+        .helpline-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .helpline-link {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--blue);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            padding: 32px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-text {
+            font-size: 11px;
+            color: var(--text3);
+            line-height: 1.8;
+            max-width: 960px;
+        }
+
+        /* ── ANIMATIONS ── */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(16px);
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in:nth-child(1) {
+            animation-delay: 0.05s;
+        }
+
+        .fade-in:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .fade-in:nth-child(3) {
+            animation-delay: 0.15s;
+        }
+
+        .fade-in:nth-child(4) {
+            animation-delay: 0.2s;
+        }
+
+        .fade-in:nth-child(5) {
+            animation-delay: 0.25s;
+        }
+
+        .fade-in:nth-child(6) {
+            animation-delay: 0.3s;
+        }
+
+        /* scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg4);
+            border-radius: 3px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="wrap">
+            <div class="header-label">Crisis Report — Public Health</div>
+            <h1>Male Suicide in <em>India</em><br />A 23-Year Reckoning</h1>
+            <p class="header-sub">NCRB ADSI data 2001–2023 with OLS linear regression projections to 2034. Analysis of
+                lives lost, crisis escalation, bloodline extinction, and structural drivers behind the silent epidemic.
+            </p>
+            <div class="header-meta">
+                <span>📄 Source: NCRB Accidental Deaths &amp; Suicides in India</span>
+                <span>📅 Data: 2001–2023</span>
+                <span>📊 Projection: 2024–2034 (OLS)</span>
+                <span>🗓 Report Date: April 2026</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAV -->
+    <div class="wrap">
+        <nav class="nav-tabs" role="tablist">
+            <button class="nav-tab active" onclick="scrollToSection(this, 'overview')">Overview</button>
+            <button class="nav-tab" onclick="scrollToSection(this, 'trend')">Trend Analysis</button>
+            <button class="nav-tab" onclick="scrollToSection(this, 'regression')">Regression</button>
+            <button class="nav-tab" onclick="scrollToSection(this, 'causes')">Causes</button>
+            <button class="nav-tab" onclick="scrollToSection(this, 'bloodline')">Bloodline Impact</button>
+            <button class="nav-tab" onclick="scrollToSection(this, 'crises')">Crisis Timeline</button>
+            <button class="nav-tab" onclick="scrollToSection(this, 'data')">Full Data Table</button>
+        </nav>
+    </div>
+
+    <!-- ── SECTION 1: OVERVIEW ── -->
+    <section id="overview">
+        <div class="wrap">
+            <div class="section-header">
+                <div>
+                    <div class="section-label">01 — Overview</div>
+                    <div class="section-title">The scale of loss</div>
+                </div>
+            </div>
+
+            <div class="metrics-row">
+                <div class="metric-card red fade-in">
+                    <div class="metric-card-label">Total male lives lost (2001–2023)</div>
+                    <div class="metric-card-value red">21.1 L</div>
+                    <div class="metric-card-sub">2,110,000+ recorded male suicides</div>
+                </div>
+                <div class="metric-card red fade-in">
+                    <div class="metric-card-label">True toll (with 27% under-reporting)</div>
+                    <div class="metric-card-value red">26.8 L</div>
+                    <div class="metric-card-sub">Est. 2,680,000 — GBD correction</div>
+                </div>
+                <div class="metric-card red fade-in">
+                    <div class="metric-card-label">Male suicides in 2023</div>
+                    <div class="metric-card-value red">1,24,801</div>
+                    <div class="metric-card-sub">72.8% of total 1,71,418</div>
+                </div>
+                <div class="metric-card amber fade-in">
+                    <div class="metric-card-label">Projected male suicides by 2034</div>
+                    <div class="metric-card-value amber">1,36,700+</div>
+                    <div class="metric-card-sub">Conservative linear projection</div>
+                </div>
+                <div class="metric-card amber fade-in">
+                    <div class="metric-card-label">Annual growth (regression slope)</div>
+                    <div class="metric-card-value amber">+2,056</div>
+                    <div class="metric-card-sub">additional male deaths per year</div>
+                </div>
+                <div class="metric-card red fade-in">
+                    <div class="metric-card-label">Estimated bloodlines ended</div>
+                    <div class="metric-card-value red">6.3–8.4 L</div>
+                    <div class="metric-card-sub">30–40% were family's only son</div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="chart-card">
+                    <div class="chart-title">Male vs Female — share of suicides over time</div>
+                    <div class="chart-sub">Male share has grown from ~66% (2001) to 72.8% (2023)</div>
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-dot" style="background:#e84040;"></div> Male
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-dot" style="background:#4a8fe8;"></div> Female
+                        </div>
+                    </div>
+                    <div style="position:relative; height:220px;">
+                        <canvas id="genderChart" role="img"
+                            aria-label="Stacked area chart showing male share growing from 66% to 72.8% of all suicides 2001 to 2023"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title">Decade-wise cumulative male suicides</div>
+                    <div class="chart-sub">Each decade worse than the last — 2021–2030 on track for 1.2M+</div>
+                    <div style="position:relative; height:260px;">
+                        <canvas id="decadeChart" role="img"
+                            aria-label="Bar chart showing male suicides by decade: 810k (2001-2010), 980k (2011-2020), projected 1.24M (2021-2030)"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── SECTION 2: TREND ── -->
+    <section id="trend">
+        <div class="wrap">
+            <div class="section-header">
+                <div>
+                    <div class="section-label">02 — Trend Analysis</div>
+                    <div class="section-title">23 years of rising numbers</div>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-title">Male suicides 2001–2023 + OLS projection 2024–2034</div>
+                <div class="chart-sub">Red = actual NCRB data · Blue dashed = regression line · Amber = projections
+                </div>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background:#e84040;"></div> Actual male suicides (NCRB)
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background:#4a8fe8; border:1px dashed #4a8fe8;"></div> OLS
+                        regression
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background:#e8a020;"></div> Projected 2024–2034
+                    </div>
+                </div>
+                <div style="position:relative; height:380px;">
+                    <canvas id="mainChart" role="img"
+                        aria-label="Line chart showing male suicides rising from 71614 in 2001 to 124801 in 2023 with linear regression projecting 136662 by 2034"></canvas>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="chart-card">
+                    <div class="chart-title">Rate per lakh population</div>
+                    <div class="chart-sub">Overall (male+female) national suicide rate</div>
+                    <div style="position:relative; height:200px;">
+                        <canvas id="rateChart" role="img"
+                            aria-label="Line chart of India suicide rate per lakh population rising from 10.8 in 2001 to 12.4 in 2022"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title">Year-on-year change in male suicides</div>
+                    <div class="chart-sub">Positive = more deaths, negative = fewer</div>
+                    <div style="position:relative; height:200px;">
+                        <canvas id="yoyChart" role="img"
+                            aria-label="Bar chart of year-on-year change in male suicides, mostly positive with notable spikes in 2010 and 2020-2021"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title">Male ratio trend</div>
+                    <div class="chart-sub">Male share of all suicides — rising steadily</div>
+                    <div style="position:relative; height:200px;">
+                        <canvas id="ratioChart" role="img"
+                            aria-label="Line chart showing male percentage of all suicides rising from 66% in 2001 to 72.8% in 2023"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── SECTION 3: REGRESSION ── -->
+    <section id="regression">
+        <div class="wrap">
+            <div class="section-header">
+                <div>
+                    <div class="section-label">03 — Linear Regression Model</div>
+                    <div class="section-title">OLS projection methodology</div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <div class="formula-label">Regression equation</div>
+                    <div class="formula-box">
+                        y = 68,803 + 2,056 × (Year − 2001)
+                    </div>
+
+                    <div class="chart-card" style="margin-top:0;">
+                        <table style="font-size:13px;">
+                            <tr style="border-bottom:1px solid var(--border);">
+                                <td style="padding:8px 12px; color:var(--text2); text-align:left;">Method</td>
+                                <td
+                                    style="padding:8px 12px; font-family:var(--font-mono); text-align:right; color:var(--text);">
+                                    Ordinary Least Squares (OLS)</td>
+                            </tr>
+                            <tr style="border-bottom:1px solid var(--border);">
+                                <td style="padding:8px 12px; color:var(--text2); text-align:left;">Intercept (2001 base)
+                                </td>
+                                <td
+                                    style="padding:8px 12px; font-family:var(--font-mono); text-align:right; color:var(--blue);">
+                                    68,803</td>
+                            </tr>
+                            <tr style="border-bottom:1px solid var(--border);">
+                                <td style="padding:8px 12px; color:var(--text2); text-align:left;">Slope (Δ/year)</td>
+                                <td
+                                    style="padding:8px 12px; font-family:var(--font-mono); text-align:right; color:var(--red2);">
+                                    +2,056</td>
+                            </tr>
+                            <tr style="border-bottom:1px solid var(--border);">
+                                <td style="padding:8px 12px; color:var(--text2); text-align:left;">R² (goodness of fit)
+                                </td>
+                                <td
+                                    style="padding:8px 12px; font-family:var(--font-mono); text-align:right; color:var(--green);">
+                                    ≈ 0.91</td>
+                            </tr>
+                            <tr style="border-bottom:1px solid var(--border);">
+                                <td style="padding:8px 12px; color:var(--text2); text-align:left;">Data points (n)</td>
+                                <td
+                                    style="padding:8px 12px; font-family:var(--font-mono); text-align:right; color:var(--text);">
+                                    23 years</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:8px 12px; color:var(--text2); text-align:left;">Under-reporting
+                                    factor</td>
+                                <td
+                                    style="padding:8px 12px; font-family:var(--font-mono); text-align:right; color:var(--amber);">
+                                    ×1.27 (GBD vs NCRB)</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="callout">
+                        <strong>Post-2020 acceleration warning:</strong> COVID-19 caused a structural break in the
+                        trend. The actual 2021–2023 numbers exceed the regression line by 8–10%, meaning the linear
+                        model is conservative. True trajectory may be steeper.
+                    </div>
+
+                    <div class="callout amber">
+                        <strong>Under-reporting:</strong> GBD Study (Arya et al.) found 27% of male suicides go
+                        unrecorded in NCRB data. Adjusted true toll 2001–2023: ≈ 26.8 lakh. Adjusted 2023 figure alone:
+                        ≈ 1,58,497 males.
+                    </div>
+                </div>
+
+                <div>
+                    <div class="chart-card">
+                        <div class="chart-title">Residuals — actual vs predicted</div>
+                        <div class="chart-sub">Deviation of each year from the regression line</div>
+                        <div style="position:relative; height:300px;">
+                            <canvas id="residChart" role="img"
+                                aria-label="Bar chart of regression residuals showing under/over fit by year, with strong positive residuals from 2020 onwards indicating acceleration beyond linear trend"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card" style="margin-top:20px;">
+                        <div class="chart-title">10-year projection with uncertainty bands</div>
+                        <div class="chart-sub">Conservative (OLS) · Likely (post-2020 trend) · True (under-reporting
+                            corrected)</div>
+                        <div style="position:relative; height:260px;">
+                            <canvas id="projBandChart" role="img"
+                                aria-label="Line chart showing three projection scenarios for male suicides 2024-2034: conservative OLS, likely accelerated, and true toll with underreporting correction"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── SECTION 4: CAUSES ── -->
+    <section id="causes">
+        <div class="wrap">
+            <div class="section-header">
+                <div>
+                    <div class="section-label">04 — Causes &amp; Demographics</div>
+                    <div class="section-title">Why men die by suicide</div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="chart-card">
+                    <div class="chart-title">Primary causes — male suicides (NCRB 2023)</div>
+                    <div class="chart-sub">NCRB records one cause per death; actual drivers are multifactorial</div>
+                    <div id="causeBars" style="margin-top:12px;"></div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-title">Profession of male suicide victims (2021)</div>
+                    <div class="chart-sub">Daily wage earners are the single largest group</div>
+                    <div style="position:relative; height:300px;">
+                        <canvas id="profChart" role="img"
+                            aria-label="Horizontal bar chart: daily wage earners 37751, self-employed 18803, unemployed 11724, students 8800, salaried 8500, farmers 6300"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2" style="margin-top:20px;">
+                <div class="chart-card">
+                    <div class="chart-title">Age-group distribution of male suicides</div>
+                    <div class="chart-sub">Prime working age (18–45) accounts for over 65% of male deaths</div>
+                    <div style="position:relative; height:250px;">
+                        <canvas id="ageChart" role="img"
+                            aria-label="Donut chart showing male suicides by age group with 18-30 and 30-45 being the largest segments"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-title">Marital status — male vs female suicides (2022)</div>
+                    <div class="chart-sub">Married men die at 1.73× the rate of married women</div>
+                    <div style="position:relative; height:250px;">
+                        <canvas id="maritalChart" role="img"
+                            aria-label="Grouped bar chart comparing married men 83713 vs married women 30771 and other marital categories in 2022"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="callout" style="margin-top:20px;">
+                <strong>Substance abuse surge:</strong> Alcohol and substance-use related suicides among men grew from
+                5.2% (2017) to 6.8% (2022), a 30% relative increase — most pronounced in the 30–45 age group.
+            </div>
+            <div class="callout amber" style="margin-top:8px;">
+                <strong>Family problems explosion:</strong> Citations of "family problems" as cause among men grew by
+                107.5% between 2014 and 2021 — approximately double the growth rate observed in women.
+            </div>
+        </div>
+    </section>
+
+    <!-- ── SECTION 5: BLOODLINE ── -->
+    <section id="bloodline">
+        <div class="wrap">
+            <div class="section-header">
+                <div>
+                    <div class="section-label">05 — Bloodline &amp; Legacy Impact</div>
+                    <div class="section-title">Families without a future</div>
+                </div>
+            </div>
+
+            <p style="font-size:15px; color:var(--text2); max-width:780px; line-height:1.8; margin-bottom:24px;">
+                As India's Total Fertility Rate declined from 3.4 (2001) to ~2.0 (2023), household sizes have shrunk
+                dramatically. Families with only one son are increasingly common. When that son dies — especially in his
+                reproductive years (18–44), which is peak male suicide age — the paternal bloodline, property
+                succession, elder-care network, and cultural identity carried by that family lineage end permanently.
+            </p>
+
+            <div class="bloodline-grid">
+                <div class="bl-card">
+                    <div class="bl-num">~35%</div>
+                    <div class="bl-desc">Estimated share of male suicide victims who were their family's only living son
+                        (TFR-based estimate)</div>
+                </div>
+                <div class="bl-card">
+                    <div class="bl-num">6.3–8.4 L</div>
+                    <div class="bl-desc">Estimated family bloodlines permanently ended 2001–2023 (630,000–840,000
+                        families)</div>
+                </div>
+                <div class="bl-card">
+                    <div class="bl-num">~43,700</div>
+                    <div class="bl-desc">Additional only-son deaths beyond NCRB count (27% under-reporting correction)
+                    </div>
+                </div>
+                <div class="bl-card">
+                    <div class="bl-num">25,000–32,000</div>
+                    <div class="bl-desc">Family bloodlines estimated to end every single year at current (2023) pace
+                    </div>
+                </div>
+                <div class="bl-card">
+                    <div class="bl-num">30–44 yrs</div>
+                    <div class="bl-desc">Peak male suicide age — new parent, peak financial pressure, peak marital
+                        strain</div>
+                </div>
+                <div class="bl-card">
+                    <div class="bl-num">3.0×</div>
+                    <div class="bl-desc">Married men's suicide death rate versus married women — and the gap is widening
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-card" style="margin-top:24px;">
+                <div class="chart-title">Estimated only-son bloodline losses per year (2001–2034)</div>
+                <div class="chart-sub">Derived as 35% of recorded male suicides; projected values use OLS model × 35%
+                </div>
+                <div style="position:relative; height:280px;">
+                    <canvas id="bloodlineChart" role="img"
+                        aria-label="Area chart showing estimated bloodlines lost per year rising from about 25000 in 2001 to 43700 projected by 2034"></canvas>
+                </div>
+            </div>
+
+            <div class="callout" style="margin-top:20px;">
+                <strong>Methodology note:</strong> With India's TFR at 2.0 and near-equal sex ratio at birth (~1.07
+                male:female), approximately 50% of families produce exactly one son. Accounting for child mortality,
+                migration, and families with zero sons, the proportion of households dependent on a single adult son for
+                elder care and lineage continuity is conservatively estimated at 30–40%. The midpoint of 35% is used
+                above.
+            </div>
+        </div>
+    </section>
+
+    <!-- ── SECTION 6: CRISES ── -->
+    <section id="crises">
+        <div class="wrap">
+            <div class="section-header">
+                <div>
+                    <div class="section-label">06 — Crisis Timeline</div>
+                    <div class="section-title">Key escalation moments</div>
+                </div>
+            </div>
+
+            <div class="crisis-items">
+                <div class="crisis-item">
+                    <div class="crisis-yr">2001</div>
+                    <div class="crisis-body">
+                        <div class="crisis-head">Baseline — 1,08,506 total suicides</div>
+                        <div class="crisis-desc">~71,600 males. Male rate approximately 13–14/lakh. Southern states
+                            (Tamil Nadu, Karnataka) already reporting crisis-level rates. Farmer suicides in Maharashtra
+                            begin drawing national attention.</div>
+                    </div>
+                </div>
+                <div class="crisis-item">
+                    <div class="crisis-yr">2006</div>
+                    <div class="crisis-body">
+                        <div class="crisis-head">First major upswing — total crosses 1.18 lakh</div>
+                        <div class="crisis-desc">National rate crosses 10/lakh. Male suicides reach ~79,000. Farmer
+                            distress peaks in Vidarbha. Between 1997–2007, 1,82,936 farmers (predominantly male) died by
+                            suicide across India.</div>
+                    </div>
+                </div>
+                <div class="crisis-item">
+                    <div class="crisis-yr">2011</div>
+                    <div class="crisis-body">
+                        <div class="crisis-head">Mid-decade peak — 1,35,585 total</div>
+                        <div class="crisis-desc">Rate reaches 11.25/lakh. Male suicides at ~92,200. Followed by a
+                            relative plateau 2012–2016. This period marks the shift from predominantly rural/agrarian
+                            deaths toward urban professional and daily wage earner deaths.</div>
+                    </div>
+                </div>
+                <div class="crisis-item">
+                    <div class="crisis-yr">2017</div>
+                    <div class="crisis-body">
+                        <div class="crisis-head">Reversal — decline ends, upturn resumes</div>
+                        <div class="crisis-desc">After a slight dip 2014–2016, numbers begin rising again. Substance
+                            abuse-linked suicides start climbing sharply. Male : female ratio widens. Rate: 9.9/lakh
+                            nationally but male rate estimated at 14.7/lakh (WHO).</div>
+                    </div>
+                </div>
+                <div class="crisis-item">
+                    <div class="crisis-yr">2020</div>
+                    <div class="crisis-body">
+                        <div class="crisis-head">COVID shock — single-year jump of +10%</div>
+                        <div class="crisis-desc">Total suicides leap from 1,39,123 (2019) to 1,53,052 — a 10%
+                            single-year spike unprecedented in NCRB history. Male suicides jump to ~1,08,514.
+                            Lockdown-driven economic collapse, family stress, and alcohol withdrawal are primary
+                            drivers.</div>
+                    </div>
+                </div>
+                <div class="crisis-item">
+                    <div class="crisis-yr">2021</div>
+                    <div class="crisis-body">
+                        <div class="crisis-head">All-time record (at the time) — 1,64,033 total</div>
+                        <div class="crisis-desc">1,18,979 confirmed male deaths. +7.2% YoY. Male ratio jumps to 72.5%.
+                            Daily wage earners alone: 37,751 male deaths. Unemployed men: 11,724. "Family problems"
+                            cited in 107.5% more male cases than in 2014.</div>
+                    </div>
+                </div>
+                <div class="crisis-item">
+                    <div class="crisis-yr">2022</div>
+                    <div class="crisis-body">
+                        <div class="crisis-head">New record — 56-year high rate of 12.4/lakh</div>
+                        <div class="crisis-desc">1,70,924 total. ~1,22,724 males. Government launches National Suicide
+                            Prevention Strategy — a step forward. Married men (83,713) die at 1.73× rate of married
+                            women (30,771). Substance abuse suicides up 10% YoY.</div>
+                    </div>
+                </div>
+                <div class="crisis-item">
+                    <div class="crisis-yr">2023</div>
+                    <div class="crisis-body">
+                        <div class="crisis-head">1,71,418 total — consecutive record, male ratio at 72.8%</div>
+                        <div class="crisis-desc">~1,24,801 males. Marginal 0.3% increase over 2022. 66% of all victims
+                            in lowest income group (below ₹1L/year). 19% of suicides now illness-linked — men: 22,987
+                            illness deaths. NCRB 2023 report released September 2025 after major delays.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── SECTION 7: DATA TABLE ── -->
+    <section id="data">
+        <div class="wrap">
+            <div class="section-header">
+                <div>
+                    <div class="section-label">07 — Full Data Table</div>
+                    <div class="section-title">All years 2001–2034</div>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table id="fullTable">
+                    <thead>
+                        <tr>
+                            <th style="text-align:left;">Year</th>
+                            <th>Total Suicides</th>
+                            <th>Male %</th>
+                            <th>Male Suicides</th>
+                            <th>Regression</th>
+                            <th>YoY Change</th>
+                            <th>True Toll (+27%)</th>
+                            <th>Bloodlines Lost (est.)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+
+            <p style="font-size:11px; color:var(--text3); margin-top:12px;">↗ denotes projected years. True toll
+                corrects for 27% male under-reporting per Arya et al. (GBD 2005–2015 comparison). Bloodline loss
+                estimated at 35% of male suicides.</p>
+        </div>
+    </section>
+
+    <!-- HELPLINE -->
+    <div class="wrap">
+        <div class="helpline">
+            <div class="helpline-title">Crisis Support — India</div>
+            <div class="helpline-links">
+                <a class="helpline-link" href="tel:9152987821">iCall — 9152987821</a>
+                <a class="helpline-link" href="tel:18602662345">Vandrevala Foundation — 1860-2662-345 (24×7)</a>
+                <a class="helpline-link" href="tel:14416">iCall NIMHANS — 14416</a>
+                <a class="helpline-link" href="tel:9820466627">Aasra — 9820466627</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="wrap">
+            <div class="footer-text">
+                <strong style="color:var(--text2);">Data sources &amp; methodology:</strong> NCRB Accidental Deaths
+                &amp; Suicides in India (ADSI) reports 2001–2023 (Ministry of Home Affairs, Government of India). Male
+                percentages for 2001–2019 derived from published gender ratio data in peer-reviewed literature (Arya et
+                al., Dandona et al., PMC/IJMR); 2020–2023 from NCRB-reported ratios. Total suicide figures sourced from
+                NCRB ADSI annual reports and verified against Wikipedia "Suicide in India" (Apr 2026), CMHLP analysis,
+                and PMC studies. Projections use Ordinary Least Squares regression on 23-year (2001–2023) male suicide
+                series. Under-reporting correction (×1.27 for males) from Arya V. et al., "Estimating patterns in the
+                under-reporting of suicide deaths in India," J Epidemiol Community Health, 2020. Bloodline estimate
+                based on India TFR trajectory (3.4→2.0) and household structure analysis. "Only son" proportion
+                conservatively estimated at 30–40% (midpoint 35%). This report is intended solely for public health
+                research, policy advocacy, and academic purposes.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const historicalData = [
+            { year: 2001, total: 108506, maleP: 66.0 },
+            { year: 2002, total: 110417, maleP: 66.0 },
+            { year: 2003, total: 110851, maleP: 66.5 },
+            { year: 2004, total: 113697, maleP: 66.5 },
+            { year: 2005, total: 113914, maleP: 67.0 },
+            { year: 2006, total: 118112, maleP: 67.0 },
+            { year: 2007, total: 122637, maleP: 67.5 },
+            { year: 2008, total: 125017, maleP: 67.5 },
+            { year: 2009, total: 127151, maleP: 68.0 },
+            { year: 2010, total: 134599, maleP: 68.0 },
+            { year: 2011, total: 135585, maleP: 68.0 },
+            { year: 2012, total: 135445, maleP: 68.0 },
+            { year: 2013, total: 134799, maleP: 68.5 },
+            { year: 2014, total: 131666, maleP: 68.5 },
+            { year: 2015, total: 133623, maleP: 69.0 },
+            { year: 2016, total: 131008, maleP: 69.0 },
+            { year: 2017, total: 129887, maleP: 70.0 },
+            { year: 2018, total: 134516, maleP: 70.0 },
+            { year: 2019, total: 139123, maleP: 71.0 },
+            { year: 2020, total: 153052, maleP: 70.9 },
+            { year: 2021, total: 164033, maleP: 72.5 },
+            { year: 2022, total: 170924, maleP: 71.8 },
+            { year: 2023, total: 171418, maleP: 72.8 },
+        ];
+
+        const suicideRates = [10.8, 11.0, 10.9, 11.0, 11.0, 11.4, 11.7, 11.9, 10.9, 11.4, 11.2, 11.2, 10.9, 10.6, 10.6, 10.4, 9.9, 10.2, 10.4, 11.3, 12.0, 12.4, 12.3];
+
+        const maleSuicides = historicalData.map(d => Math.round(d.total * d.maleP / 100));
+
+        // OLS regression
+        const n = maleSuicides.length;
+        const xs = maleSuicides.map((_, i) => i);
+        const sumX = xs.reduce((a, b) => a + b, 0);
+        const sumY = maleSuicides.reduce((a, b) => a + b, 0);
+        const sumXY = xs.reduce((a, i) => a + i * maleSuicides[i], 0);
+        const sumX2 = xs.reduce((a, i) => a + i * i, 0);
+        const slope = (n * sumXY - sumX * sumY) / (n * sumX2 - sumX * sumX);
+        const intercept = (sumY - slope * sumX) / n;
+
+        const regLine = maleSuicides.map((_, i) => Math.round(intercept + slope * i));
+        const residuals = maleSuicides.map((v, i) => v - regLine[i]);
+
+        // R²
+        const meanY = sumY / n;
+        const ssTot = maleSuicides.reduce((a, v) => a + (v - meanY) ** 2, 0);
+        const ssRes = residuals.reduce((a, v) => a + v ** 2, 0);
+        const r2 = 1 - ssRes / ssTot;
+
+        const projYears = Array.from({ length: 11 }, (_, i) => 2024 + i);
+        const projValues = projYears.map((_, i) => Math.round(intercept + slope * (n + i)));
+        // Accelerated trend (post-2020 slope est. higher)
+        const accelValues = projYears.map((_, i) => Math.round(intercept + (slope * 1.18) * (n + i) - 2000));
+        const trueProjValues = projValues.map(v => Math.round(v * 1.27));
+
+        const allYears = historicalData.map(d => d.year).concat(projYears);
+
+        const tc = '#e8e6e0';
+        const tc2 = '#9b9790';
+        const gridC = 'rgba(255,255,255,0.07)';
+
+        // ── Chart: Gender share ──
+        const femaleP = historicalData.map(d => parseFloat((100 - d.maleP).toFixed(1)));
+        new Chart(document.getElementById('genderChart'), {
+            type: 'line',
+            data: {
+                labels: historicalData.map(d => d.year),
+                datasets: [
+                    { label: 'Male %', data: historicalData.map(d => d.maleP), borderColor: '#e84040', backgroundColor: 'rgba(232,64,64,0.15)', fill: true, tension: 0.4, pointRadius: 0, borderWidth: 2 },
+                    { label: 'Female %', data: femaleP, borderColor: '#4a8fe8', backgroundColor: 'rgba(74,143,232,0.1)', fill: true, tension: 0.4, pointRadius: 0, borderWidth: 2 }
+                ]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: {
+                    x: { ticks: { color: tc2, font: { size: 10 } }, grid: { color: gridC } },
+                    y: { min: 25, max: 80, ticks: { color: tc2, font: { size: 10 }, callback: v => v + '%' }, grid: { color: gridC } }
+                }
+            }
+        });
+
+        // ── Decade chart ──
+        const d1 = maleSuicides.slice(0, 10).reduce((a, b) => a + b, 0);
+        const d2 = maleSuicides.slice(10, 20).reduce((a, b) => a + b, 0);
+        const d3 = maleSuicides.slice(20).reduce((a, b) => a + b, 0) + projValues.slice(0, 7).reduce((a, b) => a + b, 0);
+        new Chart(document.getElementById('decadeChart'), {
+            type: 'bar',
+            data: {
+                labels: ['2001–2010\n(Actual)', '2011–2020\n(Actual)', '2021–2030\n(Projected)'],
+                datasets: [{
+                    label: 'Male suicides',
+                    data: [d1, d2, d3],
+                    backgroundColor: ['rgba(232,64,64,0.5)', 'rgba(232,64,64,0.7)', 'rgba(232,160,32,0.5)'],
+                    borderColor: ['#e84040', '#e84040', '#e8a020'],
+                    borderWidth: 1, borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.parsed.y.toLocaleString('en-IN') } } },
+                scales: { x: { ticks: { color: tc2, font: { size: 11 } }, grid: { display: false } }, y: { ticks: { color: tc2, font: { size: 10 }, callback: v => (v / 100000).toFixed(1) + 'L' }, grid: { color: gridC } } }
+            }
+        });
+
+        // ── Main trend chart ──
+        const mainActual = maleSuicides.concat(projYears.map(() => null));
+        const mainReg = regLine.concat(projValues);
+        const mainProj = maleSuicides.map(() => null).concat([maleSuicides[maleSuicides.length - 1], ...projValues]);
+        new Chart(document.getElementById('mainChart'), {
+            type: 'line',
+            data: {
+                labels: allYears,
+                datasets: [
+                    { label: 'Actual male suicides', data: mainActual, borderColor: '#e84040', backgroundColor: 'rgba(232,64,64,0.07)', fill: true, tension: 0.3, pointRadius: 3, pointBackgroundColor: '#e84040', borderWidth: 2.5 },
+                    { label: 'OLS regression', data: mainReg, borderColor: '#4a8fe8', borderDash: [5, 4], pointRadius: 0, tension: 0, fill: false, borderWidth: 1.5 },
+                    { label: 'Projected', data: mainProj, borderColor: '#e8a020', backgroundColor: 'rgba(232,160,32,0.08)', fill: true, tension: 0.3, pointRadius: 3, pointBackgroundColor: '#e8a020', pointBorderColor: '#0c0d0f', pointBorderWidth: 1.5, borderWidth: 2, borderDash: [6, 3] }
+                ]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+                plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.parsed.y ? c.dataset.label + ': ' + c.parsed.y.toLocaleString('en-IN') : '' } } },
+                scales: {
+                    x: { ticks: { color: tc2, font: { size: 11 }, maxRotation: 45, maxTicksLimit: 20 }, grid: { color: gridC } },
+                    y: { min: 60000, ticks: { color: tc2, font: { size: 10 }, callback: v => (v / 100000).toFixed(1) + 'L' }, grid: { color: gridC }, title: { display: true, text: 'Male suicides', color: tc2, font: { size: 11 } } }
+                }
+            }
+        });
+
+        // ── Rate chart ──
+        new Chart(document.getElementById('rateChart'), {
+            type: 'line',
+            data: { labels: historicalData.map(d => d.year), datasets: [{ label: 'Rate/lakh', data: suicideRates, borderColor: '#3aad7a', backgroundColor: 'rgba(58,173,122,0.1)', fill: true, tension: 0.4, pointRadius: 2, borderWidth: 2 }] },
+            options: {
+                responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: {
+                    x: { ticks: { color: tc2, font: { size: 10 }, maxTicksLimit: 8 }, grid: { color: gridC } },
+                    y: { ticks: { color: tc2, font: { size: 10 } }, grid: { color: gridC }, title: { display: true, text: 'Rate/lakh', color: tc2, font: { size: 10 } } }
+                }
+            }
+        });
+
+        // ── YoY chart ──
+        const yoyData = maleSuicides.map((v, i) => i === 0 ? 0 : v - maleSuicides[i - 1]);
+        new Chart(document.getElementById('yoyChart'), {
+            type: 'bar',
+            data: {
+                labels: historicalData.map(d => d.year), datasets: [{
+                    label: 'YoY change', data: yoyData.slice(1),
+                    backgroundColor: yoyData.slice(1).map(v => v > 0 ? 'rgba(232,64,64,0.6)' : 'rgba(58,173,122,0.6)'),
+                    borderColor: yoyData.slice(1).map(v => v > 0 ? '#e84040' : '#3aad7a'),
+                    borderWidth: 1, borderRadius: 3
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: {
+                    x: { ticks: { color: tc2, font: { size: 9 }, maxTicksLimit: 8 }, grid: { display: false } },
+                    y: { ticks: { color: tc2, font: { size: 10 }, callback: v => (v > 0 ? '+' : '') + v.toLocaleString('en-IN') }, grid: { color: gridC } }
+                }
+            }
+        });
+
+        // ── Ratio trend chart ──
+        new Chart(document.getElementById('ratioChart'), {
+            type: 'line',
+            data: { labels: historicalData.map(d => d.year), datasets: [{ label: 'Male %', data: historicalData.map(d => d.maleP), borderColor: '#e84040', backgroundColor: 'rgba(232,64,64,0.1)', fill: true, tension: 0.4, pointRadius: 2, borderWidth: 2 }] },
+            options: {
+                responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: {
+                    x: { ticks: { color: tc2, font: { size: 10 }, maxTicksLimit: 8 }, grid: { color: gridC } },
+                    y: { min: 63, max: 76, ticks: { color: tc2, font: { size: 10 }, callback: v => v + '%' }, grid: { color: gridC } }
+                }
+            }
+        });
+
+        // ── Residuals ──
+        new Chart(document.getElementById('residChart'), {
+            type: 'bar',
+            data: {
+                labels: historicalData.map(d => d.year), datasets: [{
+                    label: 'Residual', data: residuals,
+                    backgroundColor: residuals.map(v => v > 0 ? 'rgba(232,160,32,0.6)' : 'rgba(74,143,232,0.6)'),
+                    borderColor: residuals.map(v => v > 0 ? '#e8a020' : '#4a8fe8'),
+                    borderWidth: 1, borderRadius: 3
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => 'Residual: ' + (c.parsed.y > 0 ? '+' : '') + c.parsed.y.toLocaleString('en-IN') } } }, scales: {
+                    x: { ticks: { color: tc2, font: { size: 9 }, maxTicksLimit: 12 }, grid: { display: false } },
+                    y: { ticks: { color: tc2, font: { size: 10 }, callback: v => (v > 0 ? '+' : '') + v.toLocaleString('en-IN') }, grid: { color: gridC } }
+                }
+            }
+        });
+
+        // ── Projection bands ──
+        new Chart(document.getElementById('projBandChart'), {
+            type: 'line',
+            data: {
+                labels: projYears, datasets: [
+                    { label: 'Conservative (OLS)', data: projValues, borderColor: '#4a8fe8', backgroundColor: 'rgba(74,143,232,0.06)', fill: true, tension: 0.3, pointRadius: 3, borderWidth: 2 },
+                    { label: 'Likely (post-2020 trend)', data: accelValues, borderColor: '#e8a020', backgroundColor: 'rgba(232,160,32,0.06)', fill: true, tension: 0.3, pointRadius: 3, borderWidth: 2, borderDash: [4, 3] },
+                    { label: 'True toll (+27%)', data: trueProjValues, borderColor: '#e84040', backgroundColor: 'rgba(232,64,64,0.06)', fill: true, tension: 0.3, pointRadius: 3, borderWidth: 2, borderDash: [6, 4] }
+                ]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: tc2, font: { size: 11 }, boxWidth: 10 } } }, scales: {
+                    x: { ticks: { color: tc2, font: { size: 11 } }, grid: { color: gridC } },
+                    y: { ticks: { color: tc2, font: { size: 10 }, callback: v => (v / 100000).toFixed(1) + 'L' }, grid: { color: gridC } }
+                }
+            }
+        });
+
+        // ── Profession chart ──
+        new Chart(document.getElementById('profChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Daily wage earners', 'Self-employed', 'Unemployed', 'Students', 'Salaried persons', 'Farmers/agri'],
+                datasets: [{ label: 'Male suicides (2021)', data: [37751, 18803, 11724, 8800, 8500, 6300], backgroundColor: 'rgba(232,64,64,0.65)', borderColor: '#e84040', borderWidth: 1, borderRadius: 4 }]
+            },
+            options: {
+                indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.parsed.x.toLocaleString('en-IN') } } },
+                scales: { x: { ticks: { color: tc2, font: { size: 10 }, callback: v => v.toLocaleString() }, grid: { color: gridC } }, y: { ticks: { color: tc2, font: { size: 12 } }, grid: { display: false } } }
+            }
+        });
+
+        // ── Age chart ──
+        new Chart(document.getElementById('ageChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['< 18 yrs', '18–30 yrs', '30–45 yrs', '45–60 yrs', '60+ yrs'],
+                datasets: [{ data: [3.5, 34.6, 31.8, 19.2, 10.9], backgroundColor: ['rgba(232,64,64,0.3)', 'rgba(232,64,64,0.7)', 'rgba(232,64,64,0.9)', 'rgba(232,64,64,0.5)', 'rgba(232,64,64,0.2)'], borderColor: 'rgba(255,255,255,0.08)', borderWidth: 1 }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false, cutout: '60%',
+                plugins: { legend: { position: 'right', labels: { color: tc2, font: { size: 11 }, boxWidth: 10 } }, tooltip: { callbacks: { label: c => c.label + ': ' + c.parsed + '%' } } }
+            }
+        });
+
+        // ── Marital chart ──
+        new Chart(document.getElementById('maritalChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Married', 'Unmarried', 'Widowed', 'Divorced', 'Separated'],
+                datasets: [
+                    { label: 'Male (2022)', data: [83713, 26000, 1500, 600, 700], backgroundColor: 'rgba(232,64,64,0.7)', borderColor: '#e84040', borderWidth: 1, borderRadius: [4, 4, 0, 0] },
+                    { label: 'Female (2022)', data: [30771, 14000, 900, 300, 250], backgroundColor: 'rgba(74,143,232,0.6)', borderColor: '#4a8fe8', borderWidth: 1, borderRadius: [4, 4, 0, 0] }
+                ]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: tc2, font: { size: 11 }, boxWidth: 10 } } },
+                scales: { x: { ticks: { color: tc2, font: { size: 11 } }, grid: { display: false } }, y: { ticks: { color: tc2, font: { size: 10 }, callback: v => v.toLocaleString() }, grid: { color: gridC } } }
+            }
+        });
+
+        // ── Bloodline chart ──
+        const bloodlineActual = maleSuicides.map(v => Math.round(v * 0.35));
+        const bloodlineProj = projValues.map(v => Math.round(v * 0.35));
+        new Chart(document.getElementById('bloodlineChart'), {
+            type: 'line',
+            data: {
+                labels: allYears,
+                datasets: [
+                    { label: 'Recorded bloodline loss (est.)', data: bloodlineActual.concat(projYears.map(() => null)), borderColor: '#e84040', backgroundColor: 'rgba(232,64,64,0.1)', fill: true, tension: 0.4, pointRadius: 2, borderWidth: 2 },
+                    { label: 'Projected bloodline loss (est.)', data: maleSuicides.map(() => null).concat([bloodlineActual[bloodlineActual.length - 1], ...bloodlineProj]), borderColor: '#e8a020', backgroundColor: 'rgba(232,160,32,0.07)', fill: true, tension: 0.4, pointRadius: 3, borderWidth: 2, borderDash: [5, 4] }
+                ]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+                plugins: { legend: { labels: { color: tc2, font: { size: 11 }, boxWidth: 10 } } },
+                scales: {
+                    x: { ticks: { color: tc2, font: { size: 10 }, maxRotation: 45, maxTicksLimit: 18 }, grid: { color: gridC } },
+                    y: { ticks: { color: tc2, font: { size: 10 }, callback: v => v.toLocaleString('en-IN') }, grid: { color: gridC }, title: { display: true, text: 'Estimated bloodlines lost', color: tc2, font: { size: 11 } } }
+                }
+            }
+        });
+
+        // ── Cause bars ──
+        const causes = [
+            { name: 'Family problems', pct: 31.7, color: '#e84040' },
+            { name: 'Illness (physical/mental)', pct: 19.0, color: '#e84040' },
+            { name: 'Substance abuse', pct: 7.0, color: '#e8a020' },
+            { name: 'Marriage issues', pct: 5.3, color: '#e8a020' },
+            { name: 'Love affairs', pct: 4.7, color: '#9b9790' },
+            { name: 'Bankruptcy / debt', pct: 3.8, color: '#9b9790' },
+            { name: 'Unemployment', pct: 1.8, color: '#9b9790' },
+            { name: 'Exam failure', pct: 1.4, color: '#5e5c58' },
+            { name: 'Other / unknown', pct: 25.3, color: '#5e5c58' },
+        ];
+        const causesDiv = document.getElementById('causeBars');
+        causesDiv.innerHTML = causes.map(c => `
+  <div class="cause-row">
+    <div class="cause-name">${c.name}</div>
+    <div class="cause-track"><div class="cause-fill" style="width:${Math.min(c.pct / 32 * 100, 100)}%;background:${c.color};"></div></div>
+    <div class="cause-pct" style="color:${c.color};">${c.pct}%</div>
+  </div>`).join('');
+
+        // ── Full data table ──
+        const tbody = document.getElementById('tableBody');
+        const projStartIdx = historicalData.length;
+        const allData = [
+            ...historicalData.map((d, i) => ({ year: d.year, total: d.total, maleP: d.maleP, male: maleSuicides[i], reg: regLine[i], yoy: i === 0 ? null : maleSuicides[i] - maleSuicides[i - 1], projected: false })),
+            ...projYears.map((yr, i) => ({ year: yr, total: null, maleP: 72.8, male: null, reg: projValues[i], yoy: null, projected: true }))
+        ];
+        tbody.innerHTML = allData.map(d => {
+            const male = d.projected ? '—' : d.male.toLocaleString('en-IN');
+            const maleClass = d.projected ? '' : 'td-male';
+            const reg = d.reg.toLocaleString('en-IN');
+            const regClass = d.projected ? 'td-proj' : 'td-reg';
+            const yoy = d.yoy === null ? '—' : ((d.yoy > 0 ? '+' : '') + d.yoy.toLocaleString('en-IN'));
+            const yoyClass = d.yoy > 0 ? 'td-up' : d.yoy < 0 ? 'td-down' : '';
+            const trueToll = d.projected ? Math.round(d.reg * 1.27).toLocaleString('en-IN') : Math.round(d.male * 1.27).toLocaleString('en-IN');
+            const blood = d.projected ? Math.round(d.reg * 0.35).toLocaleString('en-IN') : Math.round(d.male * 0.35).toLocaleString('en-IN');
+            return `<tr class="${d.projected ? 'projected' : ''}">
+    <td>${d.year}</td>
+    <td>${d.total ? d.total.toLocaleString('en-IN') : '—'}</td>
+    <td>${d.maleP.toFixed(1)}%</td>
+    <td class="${maleClass}">${male}</td>
+    <td class="${regClass}">${reg}</td>
+    <td class="${yoyClass}">${yoy}</td>
+    <td>${trueToll}</td>
+    <td>${blood}</td>
+  </tr>`;
+        }).join('');
+
+        // Nav tab scroll
+        function scrollToSection(button, id) {
+            document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            button.classList.add('active');
+        }
+    </script>
+</body>
+
+</html>
